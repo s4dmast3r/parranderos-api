@@ -29,9 +29,9 @@ def inicio():
 
 @app.get('/bares/{bar_ids}/comentarios')
 def get_comentarios(bar_ids: int):
-    comentarios = list(db.comentarios.find({"bar_id":bar_ids}))               
+    comentarios = list(db.comentarios.find({"bar_id":bar_ids}, {"_id": 0}))
     return comentarios
-
+    
 @app.post('/bares/{bar_id}/comentarios')
 def post_comentario(bar_id: int, datos: dict):
     datos['bar_id'] = bar_id
